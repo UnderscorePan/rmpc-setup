@@ -1,0 +1,158 @@
+  RMPC CHEAT SHEET
+  Open it by typing:  rmpc            Capital letter = hold Shift
+  Two keys such as  g g  = press one, then the other
+
+
+  THE ONE IDEA
+  Find music in a tab, add it to the queue, and the queue plays.
+
+
+  JUST PLAY EVERYTHING
+  5   A        add all your music
+  1            go to the queue
+  Enter        play the highlighted song
+  Next time, your queue is still there. Just press p.
+
+
+  FIND ONE SONG
+  7            search tab
+  i            start typing, then Enter
+  Right        move to the results
+  a            add it to the queue
+  1            go to the queue, highlight it, Enter
+
+
+  WHILE IT PLAYS
+  p            pause / play
+  s            stop
+  >   <        next / previous song
+  f   b        skip forward / back
+  .   ,        volume up / down
+
+
+  THE FOUR ICONS, BOTTOM RIGHT
+  z            repeat the queue on / off
+  x            shuffle on / off
+  c            remove each song from the queue after it plays
+               (your music files are never deleted)
+  v            stop after this song
+  z  and  v    together = repeat this one song
+
+  z and x are just on / off.
+  c and v have three settings, one press each:
+               off  ->  just once (red)  ->  on  ->  off
+  So to loop one song for good: z on, then v twice from off.
+  c on "just once" (red) hides your Discord status.
+
+
+  MOVING AROUND
+  1            queue
+  2            folders
+  3            artists
+  4            album artists
+  5            albums
+  6            playlists
+  7            search
+  Tab          next tab            (also  g t)
+  Shift+Tab    previous tab        (also  g T)
+  Up  Down     move                (also  k  j)
+  Right Left   open / go back      (also  l  h)
+  g g          top of the list
+  G            bottom of the list
+  PageUp PageDown     one page     (also  Ctrl+B  Ctrl+F)
+  Ctrl+U Ctrl+D       half a page
+  Ctrl+arrow   jump to another box (also  Ctrl+W then  h j k l)
+  Enter        confirm
+  Esc          close a popup       (also  Ctrl+C)
+
+
+  ADDING MUSIC
+  a            add this one
+  A            add the whole list
+  R            add random songs
+  Space        tick a song, so the next key acts on all ticked ones
+  Ctrl+Space   swap ticked and not ticked
+
+
+  IN THE QUEUE
+  Enter        play this song
+  d            remove this song
+  D            clear the whole queue (Enter to confirm)
+  J   K        move the song down / up
+  X            mix up the order of the queue once
+  L            tick the whole album
+  C            jump to the song that is playing
+
+
+  PLAYLISTS
+  Ctrl+S  a    save the whole queue: Enter, type a name, Enter
+  Ctrl+S  s    save only this song, or the ticked ones
+  Ctrl+S  c    save the song that is playing
+  In the playlists tab (6):
+  Ctrl+R       rename
+  D            delete the playlist, or a song from it
+
+
+  FINDING THINGS IN A LIST
+  /            type part of a name, then Enter
+  n   N        next / previous match
+  /  then Esc  removes a leftover [FILTER]
+  In the search tab,  D  clears the search.
+
+
+  SONG EXTRAS
+  o i          details of the highlighted song
+  o I          details of the song that is playing
+  r            rate it
+  y            copy its name
+  Y            copy, and pick what to copy
+  Ctrl+X       menu of everything you can do with it
+
+
+  STUCK?
+  Look at the bottom left corner.
+  INSERT       you are typing in a box. Press Enter or Esc.
+  NORMAL       shortcuts work.
+  ?            every shortcut (Esc closes it)
+  u            look for new songs
+  U            check every song again (after editing tags)
+
+
+  CLOSING IT
+  p  then  q   pause, then close. Everything turns off:
+               player, Discord, Last.fm and bar controls.
+  q            on its own: the music keeps playing. Everything
+               turns off 5 minutes after the music stops.
+  Is it really off? Four times "inactive" = yes:
+    systemctl --user is-active mpd mpd-mpris mpdscribble mpd-discord-rpc
+
+
+  DISCORD STATUS NOT SHOWING?
+  Is c red? Press c until it is dim. Is a song playing, not paused?
+  Settings file:   ~/.config/discord-rpc/config.toml
+  After editing:   systemctl --user try-restart mpd-discord-rpc
+
+
+  LYRICS
+  Missing lyrics download by themselves when a song starts,
+  from KuGou, LRCLIB, NetEase or LyricsPlus, tried in that order.
+  With a Gemini key, Japanese songs also get English lines, once per song.
+  Give it up to a minute. If a site is busy it tries again while
+  the song plays, and the message shows in rmpc.
+  "No lyrics found" = no site has it, or the song has no
+  title or artist tag.
+  Wrong lyrics? Delete the .lrc file next to the song.
+  Do every song now:         ~/.config/rmpc/lyrics.py all
+  Undo the English lines:    ~/.config/rmpc/lyrics.py restore
+
+
+  FROM ANY TERMINAL, WHILE RMPC IS RUNNING
+  rmpc togglepause     rmpc next     rmpc prev     rmpc volume +5
+
+
+  YOU WILL PROBABLY NEVER NEED THESE
+  :            type a command
+  o o          sound outputs
+  o d          downloads
+  o p          supported file types
+  o P          partitions (several players at once)

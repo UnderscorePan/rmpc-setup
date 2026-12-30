@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Runs the music programs only while rmpc is in use. Delete this file to go back to plain rmpc.
+# Closing rmpc turns everything off. If a song is playing, that waits until the music has been off for 5 minutes.
+real=@RMPC@
+[ $# -eq 0 ] || exec $real "$@"   # commands such as "rmpc next" go straight through
+
+playing() { $real status 2>/dev/null | grep -q '"state":"Play"'; }
+is_open() { pgrep -u "$(id -u)" -f "^$real\$" >/dev/null; }
+all_off() { systemctl --user stop mpd-discord-rpc mpdscribble mpd-mpris mpd 2>/dev/null; }
+
+if [ "${RMPC_WAIT:-}" = 1 ]; then   # the quiet part after closing mid-song
+  quiet=0
+  while [ $quiet -lt 5 ]; do
+    sleep 60
+    is_open && exit   # opened again, so that window takes over
+    if playing; then quiet=0; else quiet=$((quiet + 1)); fi
+  done
+  all_off; exit
+fi
+
+systemctl --user start mpd   # brings the bar controls, Last.fm and Discord with it
+timeout 3 ~/.config/rmpc/lyrics.py covers   # so a picture named Cover.jpg or folder.jpg is found too
+trap : HUP                   # still tidy up when the terminal window is closed
+$real
+is_open && exit
+if playing; then RMPC_WAIT=1 setsid -f "$0" >/dev/null 2>&1 </dev/null; else all_off; fi

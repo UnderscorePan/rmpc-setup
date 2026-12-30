@@ -1,0 +1,10 @@
+[Unit]
+Description=Finds album cover links for the Discord status of mpd-discord-rpc
+# Starts and stops together with it, so it only runs while rmpc is in use
+PartOf=mpd-discord-rpc.service
+Before=mpd-discord-rpc.service
+
+[Service]
+ExecStart=%h/.local/share/discord-covers/discord-covers.py
+Restart=on-failure
+RestartSec=5
